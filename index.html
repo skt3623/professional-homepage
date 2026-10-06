@@ -1,569 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>СОЮЗ-OS // Computer Engineering Vaporwave Desktop</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALEX R. // BRUTALIST PORTFOLIO</title>
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts for Soviet Cyberpunk Aesthetics -->
+    <!-- Google Fonts: Space Grotesk & Space Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&family=Russo+One&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'soviet-red': '#a80d28',
-                        'soviet-crimson': '#dc2626',
-                        'soviet-gold': '#ffd700',
-                        'neon-magenta': '#ff007f',
-                        'neon-cyan': '#00f0ff',
-                        'crt-green': '#00ff66',
-                        'crt-amber': '#ffb000',
-                        'slate-dark': '#0f0e17',
-                        'slate-card': '#1a1829',
-                        'slate-border': '#2a2640',
-                    },
-                    fontFamily: {
-                        'vt323': ['VT323', 'monospace'],
-                        'tech': ['"Share Tech Mono"', 'monospace'],
-                        'russo': ['"Russo One"', 'sans-serif'],
-                        'code': ['"Fira Code"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="h-screen w-screen overflow-hidden select-none crt-frame crt-animated flex flex-col justify-between">
+<body>
 
-<!-- CRT Overlay FX -->
-<div id="crtOverlay" class="crt-overlay"></div>
-
-<!-- Vaporwave Background Canvas -->
-<canvas id="vaporCanvas" class="fixed top-0 left-0 w-full h-full -z-10"></canvas>
-
-<!-- TOP HEADER TASKBAR // SOYUZ OS -->
-<header class="h-10 bg-slate-dark/90 border-b-2 border-neon-magenta flex items-center justify-between px-3 z-50 text-xs tracking-wider relative">
-    <!-- Start Menu Button & System Branding -->
-    <div class="flex items-center space-x-3">
-        <button id="startBtn" onclick="toggleStartMenu()" class="px-3 py-1 bg-soviet-red hover:bg-neon-magenta text-white font-russo rounded-none border border-soviet-gold flex items-center space-x-1 shadow-md transition-colors active:translate-y-0.5">
-            <span class="text-soviet-gold font-bold">★</span>
-            <span>СТАРТ</span>
-        </button>
-        <div class="hidden sm:flex items-center space-x-2 text-neon-cyan font-vt323 text-base">
-            <span>СОЮЗ-OS</span>
-            <span class="text-neon-magenta">//</span>
-            <span class="text-gray-400">VAPOR-DESKTOP v84.06</span>
-        </div>
+<!-- TOP TICKER BAR -->
+<div class="ticker-wrap">
+    <div class="ticker">
+        <span>AVAILABLE FOR FREELANCE WORK</span> &bull;
+        <span>BUILDING RAW DIGITAL EXPERIENCES</span> &bull;
+        <span>FULL-STACK DEVELOPMENT & UX ARCHITECTURE</span> &bull;
+        <span>AVAILABLE FOR FREELANCE WORK</span> &bull;
+        <span>BUILDING RAW DIGITAL EXPERIENCES</span> &bull;
     </div>
+</div>
 
-    <!-- Taskbar App Minimizes List -->
-    <div id="taskbarApps" class="flex-1 flex items-center justify-start px-4 space-x-2 overflow-x-auto no-scrollbar">
-        <!-- Dynamic app buttons added via JS -->
-    </div>
-
-    <!-- System Stats Gauges & Time -->
-    <div class="flex items-center space-x-4 text-xs font-vt323 text-base">
-        <!-- CPU Gauge -->
-        <div class="hidden md:flex items-center space-x-1 bg-slate-card px-2 py-0.5 border border-slate-border">
-            <span class="text-soviet-gold">Z80 CPU:</span>
-            <span id="cpuUsage" class="text-crt-green">14%</span>
-        </div>
-        <!-- RAM Gauge -->
-        <div class="hidden lg:flex items-center space-x-1 bg-slate-card px-2 py-0.5 border border-slate-border">
-            <span class="text-neon-cyan">640KB RAM:</span>
-            <span id="ramUsage" class="text-crt-amber">288KB</span>
-        </div>
-        <!-- Performance & FX Toggle Quick Actions -->
-        <button onclick="toggleCRT()" title="Toggle CRT FX Scanlines" class="p-1 hover:text-neon-cyan text-gray-400">
-            [CRT]
-        </button>
-        <button onclick="togglePerfMode()" id="perfBtn" title="Toggle Low Hardware Resource Mode" class="p-1 text-crt-green hover:text-neon-magenta">
-            [HIGH-PERF]
-        </button>
-        <!-- System Clock -->
-        <div class="bg-slate-card px-2 py-0.5 border border-neon-magenta text-neon-magenta font-bold">
-            <span id="clockMSK">12:00:00 MSK</span>
-        </div>
-    </div>
+<!-- NAVIGATION -->
+<header class="navbar">
+    <a href="#" class="logo">ALEX_DEV // v2.0</a>
+    <nav class="nav-links">
+        <a href="#work">PROJECTS</a>
+        <a href="#about">MANIFESTO</a>
+        <a href="#skills">STACK</a>
+        <a href="#contact" class="btn-nav">GET IN TOUCH</a>
+    </nav>
 </header>
 
-<!-- DESKTOP WORKSPACE -->
-<main id="desktop" class="relative flex-1 p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 content-start z-10 overflow-y-auto">
-
-    <!-- Icon 1: About Me -->
-    <div onclick="openWindow('aboutWin')" class="desktop-icon cursor-pointer flex flex-col items-center p-3 rounded bg-slate-dark/40 border border-slate-border/50 hover:border-neon-magenta hover:bg-slate-card/70 group w-28 text-center">
-        <div class="w-12 h-12 bg-soviet-red/30 border border-soviet-gold rounded flex items-center justify-center text-2xl text-soviet-gold mb-2 group-hover:scale-110 transition-transform">
-            ☭
-        </div>
-        <span class="text-xs font-bold text-gray-200 group-hover:text-neon-magenta">ABOUT_ME</span>
-        <span class="text-[10px] text-gray-400 font-vt323">о_нас.app</span>
-    </div>
-
-    <!-- Icon 2: Projects -->
-    <div onclick="openWindow('projectsWin')" class="desktop-icon cursor-pointer flex flex-col items-center p-3 rounded bg-slate-dark/40 border border-slate-border/50 hover:border-neon-cyan hover:bg-slate-card/70 group w-28 text-center">
-        <div class="w-12 h-12 bg-neon-cyan/20 border border-neon-cyan rounded flex items-center justify-center text-2xl text-neon-cyan mb-2 group-hover:scale-110 transition-transform">
-            ⬡
-        </div>
-        <span class="text-xs font-bold text-gray-200 group-hover:text-neon-cyan">PROJECTS</span>
-        <span class="text-[10px] text-gray-400 font-vt323">проекты.exe</span>
-    </div>
-
-    <!-- Icon 3: KGB Shell Terminal -->
-    <div onclick="openWindow('terminalWin')" class="desktop-icon cursor-pointer flex flex-col items-center p-3 rounded bg-slate-dark/40 border border-slate-border/50 hover:border-crt-green hover:bg-slate-card/70 group w-28 text-center">
-        <div class="w-12 h-12 bg-crt-green/20 border border-crt-green rounded flex items-center justify-center text-2xl text-crt-green mb-2 group-hover:scale-110 transition-transform font-code">
-            &gt;_
-        </div>
-        <span class="text-xs font-bold text-gray-200 group-hover:text-crt-green">KGB_SHELL</span>
-        <span class="text-[10px] text-gray-400 font-vt323">терминал.sh</span>
-    </div>
-
-    <!-- Icon 4: Skills & Specs -->
-    <div onclick="openWindow('skillsWin')" class="desktop-icon cursor-pointer flex flex-col items-center p-3 rounded bg-slate-dark/40 border border-slate-border/50 hover:border-crt-amber hover:bg-slate-card/70 group w-28 text-center">
-        <div class="w-12 h-12 bg-crt-amber/20 border border-crt-amber rounded flex items-center justify-center text-2xl text-crt-amber mb-2 group-hover:scale-110 transition-transform">
-            ░▒▓
-        </div>
-        <span class="text-xs font-bold text-gray-200 group-hover:text-crt-amber">HARDWARE</span>
-        <span class="text-[10px] text-gray-400 font-vt323">навыки.sys</span>
-    </div>
-
-    <!-- Icon 5: Soyuz FM Synth Radio -->
-    <div onclick="openWindow('radioWin')" class="desktop-icon cursor-pointer flex flex-col items-center p-3 rounded bg-slate-dark/40 border border-slate-border/50 hover:border-neon-magenta hover:bg-slate-card/70 group w-28 text-center">
-        <div class="w-12 h-12 bg-neon-magenta/20 border border-neon-magenta rounded flex items-center justify-center text-2xl text-neon-magenta mb-2 group-hover:scale-110 transition-transform">
-            📻
-        </div>
-        <span class="text-xs font-bold text-gray-200 group-hover:text-neon-magenta">SOYUZ_FM</span>
-        <span class="text-[10px] text-gray-400 font-vt323">радио.wav</span>
-    </div>
-
-    <!-- Icon 6: Teletype Contact -->
-    <div onclick="openWindow('contactWin')" class="desktop-icon cursor-pointer flex flex-col items-center p-3 rounded bg-slate-dark/40 border border-slate-border/50 hover:border-soviet-gold hover:bg-slate-card/70 group w-28 text-center">
-        <div class="w-12 h-12 bg-soviet-gold/20 border border-soviet-gold rounded flex items-center justify-center text-2xl text-soviet-gold mb-2 group-hover:scale-110 transition-transform">
-            📠
-        </div>
-        <span class="text-xs font-bold text-gray-200 group-hover:text-soviet-gold">CONTACT</span>
-        <span class="text-[10px] text-gray-400 font-vt323">связь.msg</span>
-    </div>
-
-</main>
-
-<!-- WINDOW 1: ABOUT ME -->
-<div id="aboutWin" class="soviet-window absolute w-[90%] max-w-2xl hidden flex-col z-20 top-16 left-4 md:left-20" style="height: 520px;">
-    <div class="window-header px-3 py-1.5 flex items-center justify-between text-white font-bold text-xs select-none">
-        <div class="flex items-center space-x-2">
-            <span class="text-soviet-gold">★</span>
-            <span>[ABOUT.APP] - ТЕХНИЧЕСКИЙ ПАСПОРТ // COMPUTER ENGINEER</span>
-        </div>
-        <div class="flex items-center space-x-1">
-            <button onclick="minimizeWindow('aboutWin')" class="w-5 h-5 bg-slate-dark hover:bg-slate-border text-xs flex items-center justify-center text-gray-300">_</button>
-            <button onclick="maximizeWindow('aboutWin')" class="w-5 h-5 bg-slate-dark hover:bg-slate-border text-xs flex items-center justify-center text-gray-300">□</button>
-            <button onclick="closeWindow('aboutWin')" class="w-5 h-5 bg-soviet-red hover:bg-red-600 text-xs flex items-center justify-center text-white">✕</button>
-        </div>
-    </div>
-
-    <div class="p-4 overflow-y-auto flex-1 font-tech space-y-4 text-sm text-gray-300">
-        <!-- Soviet Passport Badge Header -->
-        <div class="border-2 border-soviet-gold p-3 bg-slate-card/80 flex flex-col sm:flex-row items-center gap-4">
-            <div class="w-24 h-28 bg-slate-dark border-2 border-neon-magenta flex flex-col items-center justify-center text-center p-1 relative overflow-hidden">
-                <div class="text-4xl text-neon-cyan mb-1">👨‍💻</div>
-                <span class="text-[10px] text-soviet-gold font-bold">SOVIET UNION</span>
-                <span class="text-[8px] text-gray-400">PASSPORT #8406</span>
-            </div>
-            <div class="flex-1 space-y-1 text-xs">
-                <div class="text-lg font-russo text-neon-magenta">ALEXEI V. PETROV</div>
-                <div class="text-neon-cyan">STUDENT ID: <span class="text-white">CpE-2026-RIT</span></div>
-                <div>SPECIALIZATION: <span class="text-crt-green font-bold">Hardware & Systems Engineering</span></div>
-                <div>DEGREE: <span class="text-soviet-gold">B.S. Computer Engineering</span></div>
-                <div>CORE FOCUS: <span class="text-gray-300">RISC-V Architectures, Embedded Linux, FPGA Logic, Low-Level C++</span></div>
+<main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-content brutal-card bg-yellow">
+            <span class="tag">[ STATUS: ACTIVE ]</span>
+            <h1 class="hero-title">CREATIVE DEVELOPER & DIGITAL ARCHITECT.</h1>
+            <p class="hero-subtitle">
+                I build high-performance web applications, raw visual interfaces, and custom digital systems without bloated code.
+            </p>
+            <div class="hero-actions">
+                <a href="#work" class="btn btn-primary">VIEW PROJECTS ➔</a>
+                <a href="#contact" class="btn btn-secondary">SEND EMAIL</a>
             </div>
         </div>
 
-        <!-- Engineering Manifesto -->
-        <div class="border border-neon-cyan/40 p-3 bg-slate-dark/60">
-            <h3 class="text-neon-cyan font-bold text-xs uppercase mb-1 font-russo">/// HARDWARE MANIFESTO</h3>
-            <p class="text-xs text-gray-300 leading-relaxed">
-                Dedicated to bridging the deep gap between physical silicon and software runtime performance. Specializing in microarchitectural design, FPGA logic synthesis (Verilog/SystemVerilog), real-time operating systems (RTOS), and hardware-accelerated algorithms. Passionate about retro brutalist minimalism, efficient memory management, and deterministic code execution.
+        <div class="hero-stats">
+            <div class="brutal-card bg-cyan stat-card">
+                <span class="stat-number">05+</span>
+                <span class="stat-label">Years Exp.</span>
+            </div>
+            <div class="brutal-card bg-magenta stat-card">
+                <span class="stat-number">42</span>
+                <span class="stat-label">Shipped Projects</span>
+            </div>
+            <div class="brutal-card bg-green stat-card">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Open Source</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SELECTED WORKS -->
+    <section id="work" class="section">
+        <h2 class="section-title"><span class="highlight">[01]</span> SELECTED_WORKS</h2>
+
+        <div class="project-grid">
+            <!-- Project 1 -->
+            <article class="project-card brutal-card">
+                <div class="card-header bg-cyan">
+                    <span class="project-num">PROJECT_01</span>
+                    <span class="project-tag">WEB APP</span>
+                </div>
+                <div class="card-body">
+                    <h3>HYPER_GRID CORE</h3>
+                    <p>Real-time analytics engine built with React, WebGL, and high-frequency WebSockets.</p>
+                    <ul class="tech-stack">
+                        <li>REACT</li>
+                        <li>TYPESCRIPT</li>
+                        <li>TAILWIND</li>
+                        <li>NODE.JS</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="#" class="btn btn-small">LIVE DEMO ↗</a>
+                    <a href="#" class="btn btn-small btn-secondary">GITHUB</a>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card brutal-card">
+                <div class="card-header bg-magenta">
+                    <span class="project-num">PROJECT_02</span>
+                    <span class="project-tag">AUDIO SYNTH</span>
+                </div>
+                <div class="card-body">
+                    <h3>NEO_SYNTH V1</h3>
+                    <p>In-browser WebAudio synthesizer with customized brutalist sliders and presets exporter.</p>
+                    <ul class="tech-stack">
+                        <li>VANILLA JS</li>
+                        <li>WEBAUDIO API</li>
+                        <li>CSS GRID</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="#" class="btn btn-small">LIVE DEMO ↗</a>
+                    <a href="#" class="btn btn-small btn-secondary">GITHUB</a>
+                </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card brutal-card">
+                <div class="card-header bg-yellow">
+                    <span class="project-num">PROJECT_03</span>
+                    <span class="project-tag">E-COMMERCE</span>
+                </div>
+                <div class="card-body">
+                    <h3>BRUTAL_STORE</h3>
+                    <p>High-converting headless e-commerce template featuring extreme layout contrasts.</p>
+                    <ul class="tech-stack">
+                        <li>NEXT.JS</li>
+                        <li>STRIPE</li>
+                        <li>PRISMA</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="#" class="btn btn-small">LIVE DEMO ↗</a>
+                    <a href="#" class="btn btn-small btn-secondary">GITHUB</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- MANIFESTO / ABOUT -->
+    <section id="about" class="section">
+        <h2 class="section-title"><span class="highlight">[02]</span> MANIFESTO</h2>
+        <div class="brutal-card bg-white manifesto-card">
+            <h3>DESIGN PHILOSOPHY</h3>
+            <p class="mono-text">
+                &gt; Modern web design has become overly uniform and sanitized.<br>
+                &gt; I embrace visible structure, high contrast, raw typography, and functional clarity.<br>
+                &gt; Code should be light. Interfaces should be loud. Performance is non-negotiable.
             </p>
         </div>
+    </section>
 
-        <!-- Quick Specs Grid -->
-        <div class="grid grid-cols-2 gap-2 text-xs font-code">
-            <div class="p-2 border border-slate-border bg-slate-card">
-                <span class="text-neon-magenta block text-[10px]">MICROCONTROLLERS</span>
-                <span>STM32, ESP32, AVR, RP2040</span>
+    <!-- TECH STACK & SKILLS -->
+    <section id="skills" class="section">
+        <h2 class="section-title"><span class="highlight">[03]</span> TECHNICAL_STACK</h2>
+        <div class="skills-grid">
+            <div class="brutal-card bg-green skill-box">
+                <h4>FRONTEND</h4>
+                <p>HTML5, CSS3, JavaScript ES6+, React, Next.js, Vue, Tailwind CSS, WebGL</p>
             </div>
-            <div class="p-2 border border-slate-border bg-slate-card">
-                <span class="text-neon-cyan block text-[10px]">FPGAs & TOOLCHAINS</span>
-                <span>Xilinx Vivado, Yosys, Quartus</span>
+            <div class="brutal-card bg-yellow skill-box">
+                <h4>BACKEND</h4>
+                <p>Node.js, Express, Python, PostgreSQL, REST APIs, GraphQL, Redis</p>
             </div>
-            <div class="p-2 border border-slate-border bg-slate-card">
-                <span class="text-crt-green block text-[10px]">SYSTEM LANGUAGES</span>
-                <span>C11, C++20, Rust, Verilog, RISC-V ASM</span>
-            </div>
-            <div class="p-2 border border-slate-border bg-slate-card">
-                <span class="text-soviet-gold block text-[10px]">LAB INSTRUMENTS</span>
-                <span>Oscilloscopes, Logic Analyzers, KiCad</span>
-            </div>
-        </div>
-    </div>
-    <div class="window-resizer" onmousedown="initResize(event, 'aboutWin')"></div>
-</div>
-
-<!-- WINDOW 2: PROJECTS -->
-<div id="projectsWin" class="soviet-window absolute w-[92%] max-w-4xl hidden flex-col z-20 top-12 left-2 md:left-28" style="height: 560px;">
-    <div class="window-header px-3 py-1.5 flex items-center justify-between text-white font-bold text-xs select-none">
-        <div class="flex items-center space-x-2">
-            <span class="text-neon-cyan">⬡</span>
-            <span>[PROJECTS.EXE] - КАТАЛОГ РАЗРАБОТОК // PROJECT PORTFOLIO</span>
-        </div>
-        <div class="flex items-center space-x-1">
-            <button onclick="minimizeWindow('projectsWin')" class="w-5 h-5 bg-slate-dark hover:bg-slate-border text-xs flex items-center justify-center text-gray-300">_</button>
-            <button onclick="maximizeWindow('projectsWin')" class="w-5 h-5 bg-slate-dark hover:bg-slate-border text-xs flex items-center justify-center text-gray-300">□</button>
-            <button onclick="closeWindow('projectsWin')" class="w-5 h-5 bg-soviet-red hover:bg-red-600 text-xs flex items-center justify-center text-white">✕</button>
-        </div>
-    </div>
-
-    <!-- Filter Bar -->
-    <div class="px-4 py-2 border-b border-slate-border flex flex-wrap gap-2 text-xs bg-slate-card/60">
-        <span class="text-gray-400 self-center">FILTER:</span>
-        <button onclick="filterProjects('ALL')" class="proj-filter active px-2 py-0.5 border border-neon-cyan text-neon-cyan hover:bg-neon-cyan/20">ALL</button>
-        <button onclick="filterProjects('FPGA')" class="proj-filter px-2 py-0.5 border border-slate-border text-gray-300 hover:text-neon-magenta">FPGA</button>
-        <button onclick="filterProjects('EMBEDDED')" class="proj-filter px-2 py-0.5 border border-slate-border text-gray-300 hover:text-crt-green">EMBEDDED</button>
-        <button onclick="filterProjects('C++')" class="proj-filter px-2 py-0.5 border border-slate-border text-gray-300 hover:text-soviet-gold">C/C++</button>
-        <button onclick="filterProjects('SYSTEMS')" class="proj-filter px-2 py-0.5 border border-slate-border text-gray-300 hover:text-neon-cyan">SYSTEMS</button>
-    </div>
-
-    <div class="p-4 overflow-y-auto flex-1 font-tech grid grid-cols-1 md:grid-cols-2 gap-4" id="projectsGrid">
-        <!-- Project cards rendered dynamically -->
-    </div>
-    <div class="window-resizer" onmousedown="initResize(event, 'projectsWin')"></div>
-</div>
-
-<!-- WINDOW 3: KGB SHELL TERMINAL -->
-<div id="terminalWin" class="soviet-window absolute w-[90%] max-w-2xl hidden flex-col z-20 top-20 left-4 md:left-36" style="height: 480px;">
-    <div class="window-header px-3 py-1.5 flex items-center justify-between text-white font-bold text-xs select-none">
-        <div class="flex items-center space-x-2">
-            <span class="text-crt-green">&gt;_</span>
-            <span>[KGB_SHELL.SH] - ТЕРМИНАЛ // INTERACTIVE COMMAND LINE</span>
-        </div>
-        <div class="flex items-center space-x-1">
-            <button onclick="minimizeWindow('terminalWin')" class="w-5 h-5 bg-slate-dark hover:bg-slate-border text-xs flex items-center justify-center text-gray-300">_</button>
-            <button onclick="maximizeWindow('terminalWin')" class="w-5 h-5 bg-slate-dark hover:bg-slate-border text-xs flex items-center justify-center text-gray-300">□</button>
-            <button onclick="closeWindow('terminalWin')" class="w-5 h-5 bg-soviet-red hover:bg-red-600 text-xs flex items-center justify-center text-white">✕</button>
-        </div>
-    </div>
-
-    <!-- Terminal Quick Action Pills -->
-    <div class="px-3 py-1 bg-slate-dark/80 border-b border-slate-border flex flex-wrap gap-1 text-[11px] font-code">
-        <span class="text-gray-400 self-center">QUICK:</span>
-        <button onclick="runTermCommand('neofetch')" class="px-2 py-0.5 bg-slate-card hover:bg-crt-green/20 text-crt-green border border-crt-green/40">neofetch</button>
-        <button onclick="runTermCommand('skills')" class="px-2 py-0.5 bg-slate-card hover:bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/40">skills</button>
-        <button onclick="runTermCommand('projects')" class="px-2 py-0.5 bg-slate-card hover:bg-neon-magenta/20 text-neon-magenta border border-neon-magenta/40">projects</button>
-        <button onclick="runTermCommand('passport')" class="px-2 py-0.5 bg-slate-card hover:bg-soviet-gold/20 text-soviet-gold border border-soviet-gold/40">passport</button>
-        <button onclick="runTermCommand('matrix')" class="px-2 py-0.5 bg-slate-card hover:bg-crt-green/20 text-crt-green border border-crt-green/40">matrix</button>
-        <button onclick="runTermCommand('clear')" class="px-2 py-0.5 bg-slate-card hover:bg-gray-700 text-gray-300 border border-gray-600">clear</button>
-    </div>
-
-    <!-- Terminal Output Area -->
-    <div id="terminalOutput" class="p-3 overflow-y-auto flex-1 font-code text-xs text-crt-green bg-black/90 space-y-2 leading-relaxed">
-        <div>
-            <span class="text-soviet-gold font-bold">СОЮЗ-OS (v84.06-release x86_64)</span><br>
-            Type <span class="text-neon-cyan font-bold">'help'</span> for available Soviet Security commands.
-        </div>
-    </div>
-
-    <!-- Command Input Line -->
-    <div class="p-2 bg-slate-card/90 border-t border-slate-border flex items-center space-x-2 text-xs font-code">
-        <span class="text-neon-magenta font-bold">kgb@soyuz-os:~$</span>
-        <input type="text" id="termInput" onkeydown="handleTermKey(event)" class="flex-1 bg-transparent border-none outline-none text-crt-green font-code focus:ring-0" placeholder="Type command here..." autofocus>
-    </div>
-    <div class="window-resizer" onmousedown="initResize(event, 'terminalWin')"></div>
-</div>
-
-<!-- WINDOW 4: SKILLS & SYSTEM SPECS -->
-<div id="skillsWin" class="soviet-window absolute w-[90%] max-w-2xl hidden flex-col z-20 top-24 left-4 md:left-44" style="height: 500px;">
-    <div class="window-header px-3 py-1.5 flex items-center justify-between text-white font-bold text-xs select-none">
-        <div class="flex items-center space-x-2">
-            <span class="text-crt-amber">░▒▓</span>
-            <span>[SKILLS.SYS] - АППАРАТНЫЕ РЕГИСТРЫ // SILICON REGISTERS</span>
-        </div>
-        <div class="flex items-center space-x-1">
-            <button onclick="minimizeWindow('skillsWin')" class="w-5 h-5 bg-slate-dark hover:bg-slate-border text-xs flex items-center justify-center text-gray-300">_</button>
-            <button onclick="maximizeWindow('skillsWin')" class="w-5 h-5 bg-slate-dark hover:bg-slate-border text-xs flex items-center justify-center text-gray-300">□</button>
-            <button onclick="closeWindow('skillsWin')" class="w-5 h-5 bg-soviet-red hover:bg-red-600 text-xs flex items-center justify-center text-white">✕</button>
-        </div>
-    </div>
-
-    <div class="p-4 overflow-y-auto flex-1 font-tech space-y-4 text-xs text-gray-300">
-        <!-- Simulated IC Microchip Visual Header -->
-        <div class="border-2 border-crt-amber/60 p-3 bg-slate-dark/90 flex flex-col items-center justify-center relative">
-            <div class="absolute top-1 left-2 text-[10px] text-crt-amber">IC-CPE-8406 FPGA CORE</div>
-            <div class="my-2 px-6 py-2 border-2 border-dashed border-crt-amber text-center">
-                <span class="text-lg font-russo text-crt-amber tracking-widest">SOVIET-SILICON-2026</span>
-                <div class="text-[10px] text-gray-400">32-BIT RISC-V ARCHITECTURE</div>
+            <div class="brutal-card bg-cyan skill-box">
+                <h4>TOOLING</h4>
+                <p>Git, Docker, Linux, Vite, Webpack, Figma, CI/CD Pipelines</p>
             </div>
         </div>
+    </section>
 
-        <!-- Register Breakdown -->
-        <div class="space-y-3">
-            <!-- Category 1: Low-Level Programming -->
-            <div>
-                <div class="flex justify-between text-neon-cyan font-bold mb-1">
-                    <span>REGISTER [RAX] :: LOW-LEVEL & LOGIC</span>
-                    <span>95% PROFICIENCY</span>
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+        <h2 class="section-title"><span class="highlight">[04]</span> INITIATE_CONTACT</h2>
+        <div class="brutal-card bg-yellow contact-container">
+            <form class="contact-form" action="#" method="POST" onsubmit="event.preventDefault(); alert('Message sent!');">
+                <div class="form-group">
+                    <label for="name">NAME / SENDER:</label>
+                    <input type="text" id="name" placeholder="John Doe" required />
                 </div>
-                <div class="w-full bg-slate-dark h-3 border border-slate-border relative overflow-hidden">
-                    <div class="bg-neon-cyan h-full" style="width: 95%;"></div>
+                <div class="form-group">
+                    <label for="email">EMAIL ADDRESS:</label>
+                    <input type="email" id="email" placeholder="john@example.com" required />
                 </div>
-                <span class="text-[11px] text-gray-400 mt-0.5 block">C, C++17/20, Rust, SystemVerilog, Verilog HDL, x86/RISC-V Assembly</span>
-            </div>
-
-            <!-- Category 2: Hardware & Embedded -->
-            <div>
-                <div class="flex justify-between text-neon-magenta font-bold mb-1">
-                    <span>REGISTER [RBX] :: HARDWARE & EMBEDDED</span>
-                    <span>90% PROFICIENCY</span>
+                <div class="form-group">
+                    <label for="message">PROJECT BRIEF:</label>
+                    <textarea id="message" rows="5" placeholder="Describe scope, timeline, and budget..." required></textarea>
                 </div>
-                <div class="w-full bg-slate-dark h-3 border border-slate-border relative overflow-hidden">
-                    <div class="bg-neon-magenta h-full" style="width: 90%;"></div>
-                </div>
-                <span class="text-[11px] text-gray-400 mt-0.5 block">STM32 (HAL/LL), ESP32 FreeRTOS, Xilinx Vivado, KiCad PCB Design, Oscilloscopes & Logic Analyzers</span>
-            </div>
-
-            <!-- Category 3: Systems & Kernel -->
-            <div>
-                <div class="flex justify-between text-crt-green font-bold mb-1">
-                    <span>REGISTER [RCX] :: SYSTEMS & OS INTERNALS</span>
-                    <span>85% PROFICIENCY</span>
-                </div>
-                <div class="w-full bg-slate-dark h-3 border border-slate-border relative overflow-hidden">
-                    <div class="bg-crt-green h-full" style="width: 85%;"></div>
-                </div>
-                <span class="text-[11px] text-gray-400 mt-0.5 block">Linux Kernel Modules, POSIX Threads, Docker, GDB Debugging, Git, CMake, Makefile automation</span>
-            </div>
-
-            <!-- Category 4: Web & Tooling -->
-            <div>
-                <div class="flex justify-between text-soviet-gold font-bold mb-1">
-                    <span>REGISTER [RDX] :: WEB & DATA PIPELINES</span>
-                    <span>80% PROFICIENCY</span>
-                </div>
-                <div class="w-full bg-slate-dark h-3 border border-slate-border relative overflow-hidden">
-                    <div class="bg-soviet-gold h-full" style="width: 80%;"></div>
-                </div>
-                <span class="text-[11px] text-gray-400 mt-0.5 block">Vanilla JS, Web Components, Python Data Analysis, WebAudio API, HTML5 Canvas</span>
-            </div>
+                <button type="submit" class="btn btn-primary btn-block">TRANSMIT MESSAGE ➔</button>
+            </form>
         </div>
-    </div>
-    <div class="window-resizer" onmousedown="initResize(event, 'skillsWin')"></div>
-</div>
+    </section>
+</main>
 
-<!-- WINDOW 5: SYNTH RADIO -->
-<div id="radioWin" class="soviet-window absolute w-[88%] max-w-md hidden flex-col z-20 top-16 left-4 md:left-52" style="height: 440px;">
-    <div class="window-header px-3 py-1.5 flex items-center justify-between text-white font-bold text-xs select-none">
-        <div class="flex items-center space-x-2">
-            <span class="text-neon-magenta">📻</span>
-            <span>[SOYUZ_FM] - СОЮЗ ФМ // VAPOR SYNTH RADIO</span>
-        </div>
-        <div class="flex items-center space-x-1">
-            <button onclick="minimizeWindow('radioWin')" class="w-5 h-5 bg-slate-dark hover:bg-slate-border text-xs flex items-center justify-center text-gray-300">_</button>
-            <button onclick="closeWindow('radioWin')" class="w-5 h-5 bg-soviet-red hover:bg-red-600 text-xs flex items-center justify-center text-white">✕</button>
-        </div>
-    </div>
+<!-- FOOTER -->
+<footer class="footer brutal-card">
+    <p>&copy; 2026 ALEX_DEV // ALL RIGHTS RESERVED.</p>
+    <p class="mono-text">DESIGN SYSTEM: NEO-BRUTALISM // 0px BORDER-RADIUS</p>
+</footer>
 
-    <div class="p-4 overflow-y-auto flex-1 font-tech flex flex-col items-center justify-between space-y-4">
-        <!-- Frequency Station Display -->
-        <div class="w-full bg-slate-dark p-3 border-2 border-neon-magenta text-center">
-            <div class="text-[10px] text-gray-400">PROCEDURAL WEB AUDIO SYNTHESIZER</div>
-            <div id="radioStationTitle" class="text-lg font-russo text-neon-magenta text-glow-magenta mt-1">SOVIET SYNTHWAVE // 84.06 MHz</div>
-            <div id="radioStatusText" class="text-xs text-neon-cyan">STATUS: PAUSED (CLICK PLAY)</div>
-        </div>
-
-        <!-- Oscilloscope Spectrum Canvas -->
-        <div class="w-full h-28 bg-black border border-crt-green relative overflow-hidden">
-            <canvas id="scopeCanvas" class="w-full h-full"></canvas>
-        </div>
-
-        <!-- Audio Controls -->
-        <div class="w-full flex items-center justify-between space-x-3">
-            <button id="radioPlayBtn" onclick="toggleRadioPlay()" class="flex-1 py-2 bg-soviet-red hover:bg-neon-magenta text-white font-russo text-xs border border-soviet-gold transition-colors">
-                ▶ PLAY SYNTH
-            </button>
-            <div class="flex items-center space-x-2 text-xs">
-                <span class="text-gray-400">VOL:</span>
-                <input type="range" id="radioVol" min="0" max="1" step="0.05" value="0.3" onchange="updateRadioVolume(this.value)" class="w-20 accent-neon-magenta">
-            </div>
-        </div>
-
-        <!-- Preset Arpeggio Selector -->
-        <div class="w-full grid grid-cols-2 gap-2 text-xs">
-            <button onclick="setRadioPreset('VAPOR_DRONE')" class="p-1.5 border border-slate-border bg-slate-card hover:border-neon-cyan text-gray-300">
-                🎵 VAPOR DRONE
-            </button>
-            <button onclick="setRadioPreset('CYBER_ARPEGGIO')" class="p-1.5 border border-slate-border bg-slate-card hover:border-neon-magenta text-gray-300">
-                🎹 CYBER ARPEGGIO
-            </button>
-        </div>
-    </div>
-    <div class="window-resizer" onmousedown="initResize(event, 'radioWin')"></div>
-</div>
-
-<!-- WINDOW 6: CONTACT TELETYPE -->
-<div id="contactWin" class="soviet-window absolute w-[90%] max-w-xl hidden flex-col z-20 top-16 left-4 md:left-40" style="height: 520px;">
-    <div class="window-header px-3 py-1.5 flex items-center justify-between text-white font-bold text-xs select-none">
-        <div class="flex items-center space-x-2">
-            <span class="text-soviet-gold">📠</span>
-            <span>[CONTACT.MSG] - ТЕЛЕТАЙП СВЯЗИ // TELETYPE TERMINAL</span>
-        </div>
-        <div class="flex items-center space-x-1">
-            <button onclick="minimizeWindow('contactWin')" class="w-5 h-5 bg-slate-dark hover:bg-slate-border text-xs flex items-center justify-center text-gray-300">_</button>
-            <button onclick="maximizeWindow('contactWin')" class="w-5 h-5 bg-slate-dark hover:bg-slate-border text-xs flex items-center justify-center text-gray-300">□</button>
-            <button onclick="closeWindow('contactWin')" class="w-5 h-5 bg-soviet-red hover:bg-red-600 text-xs flex items-center justify-center text-white">✕</button>
-        </div>
-    </div>
-
-    <div class="p-4 overflow-y-auto flex-1 font-tech space-y-4 text-xs">
-        <!-- Teletype Greeting -->
-        <div class="p-2 border border-soviet-gold/50 bg-slate-dark text-soviet-gold font-code">
-            [KGB ENCRYPTED TELETYPE TRANSMISSION]
-            <br>Enter your message details to transmit directly to engineer terminal.
-        </div>
-
-        <!-- Contact Form -->
-        <form onsubmit="handleContactSubmit(event)" class="space-y-3">
-            <div>
-                <label class="block text-gray-300 mb-1">CALLSIGN / NAME:</label>
-                <input type="text" required class="w-full bg-slate-dark border border-slate-border p-2 text-neon-cyan font-code outline-none focus:border-neon-cyan" placeholder="Comrade Engineer">
-            </div>
-            <div>
-                <label class="block text-gray-300 mb-1">FREQUENCY / EMAIL:</label>
-                <input type="email" required class="w-full bg-slate-dark border border-slate-border p-2 text-neon-cyan font-code outline-none focus:border-neon-cyan" placeholder="comrade@soviet-os.io">
-            </div>
-            <div>
-                <label class="block text-gray-300 mb-1">ENCRYPTED MESSAGE CONTENT:</label>
-                <textarea rows="4" required class="w-full bg-slate-dark border border-slate-border p-2 text-crt-green font-code outline-none focus:border-crt-green" placeholder="Transmitting signal details..."></textarea>
-            </div>
-            <button type="submit" class="w-full py-2 bg-soviet-red hover:bg-neon-magenta text-white font-russo border border-soviet-gold transition-colors">
-                ✉ TRANSMIT DISPATCH
-            </button>
-        </form>
-
-        <!-- Social Links & PGP Modal Toggle -->
-        <div class="border-t border-slate-border pt-3 flex flex-wrap justify-between items-center gap-2">
-            <div class="flex space-x-3 text-sm">
-                <a href="https://github.com" target="_blank" class="text-neon-cyan hover:underline">GitHub</a>
-                <a href="https://linkedin.com" target="_blank" class="text-neon-magenta hover:underline">LinkedIn</a>
-                <a href="mailto:alexei@soviet-os.io" class="text-crt-green hover:underline">Email</a>
-                <a href="https://t.me" target="_blank" class="text-soviet-gold hover:underline">Telegram</a>
-            </div>
-            <button onclick="togglePGPModal()" class="px-2 py-1 bg-slate-card border border-slate-border text-gray-300 hover:text-soviet-gold">
-                🔑 View PGP Key
-            </button>
-        </div>
-    </div>
-    <div class="window-resizer" onmousedown="initResize(event, 'contactWin')"></div>
-</div>
-
-<!-- START MENU POPUP -->
-<div id="startMenu" class="fixed bottom-12 left-3 w-72 bg-slate-dark border-2 border-neon-magenta shadow-2xl z-50 hidden flex-col font-tech text-xs">
-    <div class="p-3 bg-soviet-red border-b border-soviet-gold flex items-center space-x-2">
-        <span class="text-2xl text-soviet-gold">☭</span>
-        <div>
-            <div class="text-sm font-russo text-white">СОЮЗ-OS v84.06</div>
-            <div class="text-[10px] text-soviet-gold">KGB-COMP-ENG-STATION</div>
-        </div>
-    </div>
-    <div class="p-2 space-y-1">
-        <button onclick="openWindow('aboutWin'); toggleStartMenu();" class="w-full text-left px-3 py-2 hover:bg-slate-card text-gray-200 hover:text-neon-magenta flex items-center space-x-2">
-            <span>☭</span> <span>About Engineer (about.app)</span>
-        </button>
-        <button onclick="openWindow('projectsWin'); toggleStartMenu();" class="w-full text-left px-3 py-2 hover:bg-slate-card text-gray-200 hover:text-neon-cyan flex items-center space-x-2">
-            <span>⬡</span> <span>Project Catalogue (projects.exe)</span>
-        </button>
-        <button onclick="openWindow('terminalWin'); toggleStartMenu();" class="w-full text-left px-3 py-2 hover:bg-slate-card text-gray-200 hover:text-crt-green flex items-center space-x-2">
-            <span>&gt;_</span> <span>KGB Shell Terminal (terminal.sh)</span>
-        </button>
-        <button onclick="openWindow('skillsWin'); toggleStartMenu();" class="w-full text-left px-3 py-2 hover:bg-slate-card text-gray-200 hover:text-crt-amber flex items-center space-x-2">
-            <span>░▒▓</span> <span>Hardware & Specs (skills.sys)</span>
-        </button>
-        <button onclick="openWindow('radioWin'); toggleStartMenu();" class="w-full text-left px-3 py-2 hover:bg-slate-card text-gray-200 hover:text-neon-magenta flex items-center space-x-2">
-            <span>📻</span> <span>Soyuz FM Radio (radio.wav)</span>
-        </button>
-        <button onclick="openWindow('contactWin'); toggleStartMenu();" class="w-full text-left px-3 py-2 hover:bg-slate-card text-gray-200 hover:text-soviet-gold flex items-center space-x-2">
-            <span>📠</span> <span>Contact Dispatch (contact.msg)</span>
-        </button>
-        <div class="border-t border-slate-border my-1"></div>
-        <button onclick="toggleCRT(); toggleStartMenu();" class="w-full text-left px-3 py-1.5 hover:bg-slate-card text-gray-400 hover:text-neon-cyan">
-            Toggle CRT Scanlines
-        </button>
-        <button onclick="togglePerfMode(); toggleStartMenu();" class="w-full text-left px-3 py-1.5 hover:bg-slate-card text-gray-400 hover:text-crt-green">
-            Toggle Low Resource Mode
-        </button>
-        <button onclick="restartOS()" class="w-full text-left px-3 py-1.5 hover:bg-soviet-red text-soviet-gold font-bold">
-            ⟳ Reboot SOYUZ-OS
-        </button>
-    </div>
-</div>
-
-<!-- PGP KEY MODAL -->
-<div id="pgpModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
-    <div class="bg-slate-dark border-2 border-soviet-gold p-4 max-w-lg w-full font-code text-xs space-y-3">
-        <div class="flex justify-between items-center text-soviet-gold font-bold">
-            <span>PUBLIC PGP KEY :: ALEXEI V. PETROV</span>
-            <button onclick="togglePGPModal()" class="text-white hover:text-soviet-red">✕</button>
-        </div>
-        <textarea id="pgpKeyText" readonly class="w-full h-40 bg-black p-2 border border-slate-border text-crt-green text-[10px]" rows="8">
------BEGIN PGP PUBLIC KEY BLOCK-----
-mQENBF9V3A8BCADL9Xk2... [SOVIET-ENCRYPTED-RSA-4096-BIT]
-Key ID: 0x8406CPE2026
-Fingerprint: 8406 1984 2026 CPE0 SOVIET VAPORWAVE KEY
------END PGP PUBLIC KEY BLOCK-----
-            </textarea>
-        <button onclick="copyPGPKey()" class="w-full py-1.5 bg-soviet-gold hover:bg-yellow-400 text-black font-bold">
-            📋 COPY PGP KEY TO CLIPBOARD
-        </button>
-    </div>
-</div>
-
-<!-- PROJECT DETAILS MODAL -->
-<div id="projectModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
-    <div class="bg-slate-dark border-2 border-neon-cyan p-5 max-w-2xl w-full font-tech space-y-4 max-h-[90vh] overflow-y-auto">
-        <div class="flex justify-between items-center border-b border-slate-border pb-2">
-            <div id="modalProjTitle" class="text-lg font-russo text-neon-cyan">PROJECT TITLE</div>
-            <button onclick="closeProjectModal()" class="text-white hover:text-soviet-red text-lg">✕</button>
-        </div>
-        <div id="modalProjTags" class="flex flex-wrap gap-1 text-[11px]"></div>
-        <div id="modalProjDesc" class="text-xs text-gray-300 leading-relaxed"></div>
-
-        <div class="border border-slate-border p-3 bg-slate-card">
-            <span class="text-xs font-bold text-soviet-gold block mb-1">SYSTEM SPECIFICATIONS & HARDWARE:</span>
-            <ul id="modalProjSpecs" class="list-disc list-inside text-xs text-gray-300 space-y-0.5 font-code"></ul>
-        </div>
-
-        <div>
-            <span class="text-xs font-bold text-neon-magenta block mb-1">VERILOG / C++ CODE SNIPPET:</span>
-            <pre id="modalProjCode" class="p-3 bg-black border border-slate-border text-crt-green font-code text-[11px] overflow-x-auto"></pre>
-        </div>
-    </div>
-</div>
-
-<!-- SOVIET TOAST NOTIFICATION CONTAINER -->
-<div id="toastContainer" class="fixed bottom-12 right-4 z-50 flex flex-col space-y-2 pointer-events-none"></div>
-
-<!-- Application JavaScript Modules -->
-<script src="canvas.js"></script>
-<script src="projects.js"></script>
-<script src="terminal.js"></script>
-<script src="radio.js"></script>
-<script src="main.js"></script>
 </body>
 </html>

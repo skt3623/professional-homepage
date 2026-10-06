@@ -1,521 +1,402 @@
+/* ==========================================
+   BRUTALIST PORTFOLIO STYLESHEET
+   Aesthetics: Stark contrasts, 0px border-radius,
+   heavy black outlines, hard offset drop-shadows.
+   ========================================== */
+
 :root {
-    --neon-magenta: #ff007f;
-    --neon-cyan: #00f0ff;
-    --crt-green: #00ff66;
-    --soviet-gold: #ffd700;
+    --bg-color: #f4f0ea;
+    --text-color: #000000;
+    --border-color: #000000;
+    --border-width: 3.5px;
+    --shadow-offset: 5px;
+
+    /* Accent Colors */
+    --accent-yellow: #ffde00;
+    --accent-cyan: #00e5ff;
+    --accent-magenta: #ff2a85;
+    --accent-green: #00ff66;
+    --bg-white: #ffffff;
+
+    /* Typography */
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-mono: 'Space Mono', monospace;
 }
 
-body {
-    background-color: #080710;
-    color: #e2e8f0;
-    font-family: 'Share Tech Mono', monospace;
-    overflow: hidden;
-    user-select: none;
-}
-
-/* Retro Scrollbar */
-::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-}
-::-webkit-scrollbar-track {
-    background: #0f0e17;
-}
-::-webkit-scrollbar-thumb {
-    background: var(--neon-magenta);
-    border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: var(--neon-cyan);
-}
-
-/* CRT Screen Glass & Scanline Overlay */
-.crt-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 9999;
-    background: linear-gradient(
-            rgba(18, 16, 16, 0) 50%,
-            rgba(0, 0, 0, 0.35) 50%
-    ), linear-gradient(
-            90deg,
-            rgba(255, 0, 0, 0.03),
-            rgba(0, 255, 0, 0.01),
-            rgba(0, 0, 255, 0.03)
-    );
-    background-size: 100% 3px, 6px 100%;
-    transition: opacity 0.3s ease;
-}
-
-/* CRT Screen Curvature Frame */
-.crt-frame {
-    box-shadow: inset 0 0 100px rgba(0, 240, 255, 0.12), inset 0 0 40px rgba(255, 0, 127, 0.15);
-    border: 2px solid rgba(255, 0, 127, 0.4);
-}
-
-.text-glow-magenta {
-    text-shadow: 0 0 8px rgba(255, 0, 127, 0.7), 0 0 16px rgba(255, 0, 127, 0.4);
-}
-.text-glow-cyan {
-    text-shadow: 0 0 8px rgba(0, 240, 255, 0.7), 0 0 16px rgba(0, 240, 255, 0.4);
-}
-.text-glow-green {
-    text-shadow: 0 0 8px rgba(0, 255, 102, 0.7), 0 0 16px rgba(0, 255, 102, 0.4);
-}
-.text-glow-gold {
-    text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
-}
-
-.border-glow-magenta {
-    box-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
-}
-.border-glow-cyan {
-    box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
-}
-
-/* Brutalist Window Frame Styling */
-.soviet-window {
-    background: rgba(15, 14, 23, 0.94);
-    backdrop-filter: blur(8px);
-    border: 2px solid var(--neon-magenta);
-    box-shadow: 4px 4px 0px rgba(0, 240, 255, 0.5), 0 10px 30px rgba(0,0,0,0.8);
-    transition: box-shadow 0.2s ease, border-color 0.2s ease;
-}
-.soviet-window.active-window {
-    border-color: var(--neon-cyan);
-    box-shadow: 4px 4px 0px var(--neon-magenta), 0 12px 35px rgba(0, 240, 255, 0.25);
-}
-
-.window-header {
-    background: linear-gradient(90deg, #a80d28 0%, #1a1829 100%);
-    border-bottom: 2px solid var(--neon-magenta);
-    cursor: move;
-}
-.soviet-window.active-window .window-header {
-    background: linear-gradient(90deg, #ff007f 0%, #0f0e17 100%);
-    border-bottom: 2px solid var(--neon-cyan);
-}
-
-/* Resizer handle */
-.window-resizer {
-    position: absolute;:root {
-    --cyan: #00f0ff;
-    --crimson: #ff0055;
-    --amber: #ffb000;
-    --green: #00ff66;
-    --purple: #9d00ff;
-    --bg-dark: #080711;
-    --panel-bg: rgba(18, 15, 36, 0.98); /* Increased opacity to replace costly blur */
-    --border-color: #00f0ff;
-    --glow-color: rgba(0, 240, 255, 0.3);
-    --crt-scanline-opacity: 0.25;
-    --crt-flicker-speed: 0.15s;
-}
-
-/* Color Theme Classes */
-body.theme-amber {
-    --cyan: #ffb000;
-    --crimson: #ff3300;
-    --amber: #ffea00;
-    --green: #ffb000;
-    --purple: #d45500;
-    --border-color: #ffb000;
-    --glow-color: rgba(255, 176, 0, 0.3);
-}
-
-body.theme-crimson {
-    --cyan: #ff0055;
-    --crimson: #ff0000;
-    --amber: #ff9900;
-    --green: #ff3366;
-    --purple: #b300ff;
-    --border-color: #ff0055;
-    --glow-color: rgba(255, 0, 85, 0.3);
-}
-
-body.theme-cybergreen {
-    --cyan: #00ff66;
-    --crimson: #ff0055;
-    --amber: #ccff00;
-    --green: #00ff66;
-    --purple: #00b3ff;
-    --border-color: #00ff66;
-    --glow-color: rgba(0, 255, 102, 0.3);
-}
-
+/* RESET & BASE STYLES */
 * {
     box-sizing: border-box;
-    user-select: none;
-}
-
-/* Allow text selection inside application bodies and terminals */
-.window-body,
-#term-output {
-    user-select: text;
+    margin: 0;
+    padding: 0;
+    border-radius: 0 !important; /* Enforce rigid brutalist edges */
 }
 
 body {
-    background-color: #020205;
-    color: var(--cyan);
-    font-family: 'Share Tech Mono', monospace;
-    overflow: hidden;
-    height: 100vh;
-    margin: 0;
-    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-heading);
+    line-height: 1.5;
+    padding: 0 1rem 2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-/* CRT Tube Screen Container */
-.crt-container {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    background: radial-gradient(circle at center, #130d29 0%, #05030a 85%, #000000 100%);
-    overflow: hidden;
-    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
+/* REUSABLE BRUTALIST CARD COMPONENTS */
+.brutal-card {
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--border-color);
+    background: var(--bg-white);
+    padding: 1.5rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.crt-curvature {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 999;
-    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8), inset 0 0 8px rgba(0, 240, 255, 0.15);
-    border: 2px solid rgba(0, 240, 255, 0.2);
-    border-radius: 12px;
-}
+/* Color Helpers */
+.bg-yellow { background-color: var(--accent-yellow); }
+.bg-cyan { background-color: var(--accent-cyan); }
+.bg-magenta { background-color: var(--accent-magenta); }
+.bg-green { background-color: var(--accent-green); }
+.bg-white { background-color: var(--bg-white); }
 
-/* Scanlines Effect */
-.scanlines {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 998;
-    background: linear-gradient(
-            rgba(18, 16, 16, 0) 50%,
-            rgba(0, 0, 0, 0.35) 50%
-    ), linear-gradient(
-            90deg,
-            rgba(255, 0, 0, 0.03),
-            rgba(0, 255, 0, 0.01),
-            rgba(0, 0, 255, 0.03)
-    );
-    background-size: 100% 3px, 6px 100%;
-    opacity: var(--crt-scanline-opacity);
-}
-
-/* Screen Flicker */
-.crt-flicker {
-    animation: flicker var(--crt-flicker-speed) infinite alternate;
-}
-
-@keyframes flicker {
-    0% { opacity: 0.985; }
-    50% { opacity: 1; }
-    100% { opacity: 0.978; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .crt-flicker {
-        animation: none;
-    }
-}
-
-/* Vignette Glare Effect */
-.crt-glare {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 40%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 60%);
-    pointer-events: none;
-    z-index: 997;
-}
-
-/* Soviet Vaporwave Background Grid Canvas */
-#bg-canvas {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-}
-
-/* Toned-Down Phosphor Glows for Firefox Performance */
-.glow-text {
-    text-shadow: 0 0 4px var(--glow-color);
-}
-
-.glow-crimson {
-    text-shadow: 0 0 4px rgba(255, 0, 85, 0.4);
-}
-
-.glow-amber {
-    text-shadow: 0 0 4px rgba(255, 176, 0, 0.4);
-}
-
-/* Optimized Bezel Borders */
-.sov-border {
-    border: 2px solid var(--border-color);
-    box-shadow: 0 0 6px var(--glow-color);
-}
-
-.sov-btn {
-    background: linear-gradient(180deg, rgba(42, 34, 74, 0.9) 0%, rgba(18, 15, 36, 0.95) 100%);
-    border: 1px solid var(--border-color);
-    color: var(--cyan);
-    text-shadow: 0 0 3px var(--glow-color);
-    transition: background 0.15s ease, color 0.15s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.sov-btn:hover {
-    background: var(--border-color);
-    color: #000;
-    box-shadow: 0 0 8px var(--border-color);
-    text-shadow: none;
-}
-
-.sov-btn:active {
-    transform: translateY(1px);
-}
-
-/* Scrollbar Styling */
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-::-webkit-scrollbar-track {
-    background: #0a0814;
-    border-left: 1px solid var(--border-color);
-}
-::-webkit-scrollbar-thumb {
-    background: var(--border-color);
-}
-::-webkit-scrollbar-thumb:hover {
-    background: var(--crimson);
-}
-
-/* Optimized Window Component Styles */
-sov-window {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    background: var(--panel-bg);
-    border: 2px solid var(--border-color);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.8), 0 0 8px var(--glow-color);
-    border-radius: 4px;
-    min-width: 320px;
-    min-height: 200px;
-    max-width: 95vw;
-    max-height: calc(100vh - 50px);
-    z-index: 10;
-    backdrop-filter: none; /* Removed heavy backdrop-filter blur */
-    pointer-events: auto;
-    will-change: left, top; /* Hardware acceleration hint for window dragging */
-}
-
-sov-window.maximized {
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: calc(100vh - 42px) !important;
-    max-width: 100vw !important;
-    max-height: 100vh !important;
-    border-radius: 0;
-}
-
-sov-window.minimized {
-    display: none !important;
-}
-
-.window-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(90deg, rgba(42, 34, 74, 0.95) 0%, rgba(255, 0, 85, 0.3) 100%);
-    border-bottom: 1px solid var(--border-color);
-    padding: 4px 8px;
-    cursor: move;
-    user-select: none;
-}
-
-.window-title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.85rem;
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    font-family: var(--font-mono);
     font-weight: 700;
-    letter-spacing: 1px;
-    color: #fff;
-    text-shadow: 0 0 4px var(--cyan);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.window-controls {
-    display: flex;
-    gap: 4px;
-}
-
-.win-btn {
-    width: 22px;
-    height: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'VT323', monospace;
-    font-size: 1.1rem;
-    line-height: 1;
-    border: 1px solid var(--border-color);
-    background: rgba(10, 8, 20, 0.8);
-    color: var(--cyan);
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 0.75rem 1.5rem;
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: 4px 4px 0px var(--border-color);
     cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.1s ease;
 }
 
-.win-btn:hover {
-    background: var(--crimson);
-    color: #fff;
+.btn-primary {
+    background-color: var(--text-color);
+    color: #ffffff;
 }
 
-.window-body {
-    flex: 1;
-    overflow: auto;
-    padding: 12px;
-    position: relative;
+.btn-secondary {
+    background-color: var(--bg-white);
 }
 
-/* Desktop Icon Grid */
-sov-desktop-icon {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 90px;
-    height: 90px;
-    padding: 6px;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: background 0.15s ease, border 0.15s ease;
-    margin: 10px;
+.btn-small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
     text-align: center;
 }
 
-sov-desktop-icon:hover,
-sov-desktop-icon:focus {
-    background: rgba(0, 240, 255, 0.15);
-    border: 1px dashed var(--cyan);
+.btn:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0px var(--border-color);
+}
+
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--border-color);
+}
+
+/* MARQUEE TICKER */
+.ticker-wrap {
+    background: var(--text-color);
+    color: #fff;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 0.5rem 0;
+    border: var(--border-width) solid var(--border-color);
+    border-top: none;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.ticker {
+    display: inline-block;
+    animation: marquee 15s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border: var(--border-width) solid var(--border-color);
+    background-color: var(--bg-white);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--border-color);
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    text-decoration: none;
+    color: var(--text-color);
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+}
+
+/* HERO SECTION */
+.hero-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    font-weight: 900;
+    margin: 1rem 0;
+    text-transform: uppercase;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-mono);
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* SECTION COMMON */
+.section {
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    border-bottom: var(--border-width) solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.highlight {
+    color: var(--accent-magenta);
+    font-family: var(--font-mono);
+}
+
+.tag {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.8rem;
+    background: #000;
+    color: #fff;
+    padding: 0.2rem 0.5rem;
+}
+
+/* PROJECT GRID */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.project-card {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    padding: 0.75rem 1rem;
+    border-bottom: var(--border-width) solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+.card-body h3 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+}
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+.tech-stack li {
+    background: var(--bg-color);
+    border: 1.5px solid var(--border-color);
+    padding: 0.2rem 0.4rem;
+    font-weight: 700;
+}
+
+.card-footer {
+    padding: 1rem 1.5rem;
+    border-top: var(--border-width) solid var(--border-color);
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* MANIFESTO */
+.manifesto-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.mono-text {
+    font-family: var(--font-mono);
+    line-height: 1.7;
+}
+
+/* SKILLS GRID */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.skill-box h4 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid #000;
+    padding-bottom: 0.25rem;
+}
+
+.skill-box p {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+/* CONTACT FORM */
+.contact-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 0.8rem;
+    border: var(--border-width) solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    background: var(--bg-white);
     outline: none;
 }
 
-sov-desktop-icon .icon-svg {
-    width: 44px;
-    height: 44px;
-    margin-bottom: 6px;
-    filter: drop-shadow(0 0 3px var(--cyan));
+.form-group input:focus,
+.form-group textarea:focus {
+    background: #fff;
+    box-shadow: 4px 4px 0px #000;
 }
 
-sov-desktop-icon .icon-label {
-    font-size: 0.75rem;
-    font-family: 'Share Tech Mono', monospace;
-    color: #fff;
-    text-shadow: 0 0 3px var(--cyan);
-    line-height: 1.1;
-    word-break: break-word;
-}
-
-/* Start Menu Styling */
-#start-menu {
-    position: absolute;
-    bottom: 42px;
-    left: 0;
-    width: 280px;
-    background: var(--panel-bg);
-    border: 2px solid var(--border-color);
-    box-shadow: 0 0 12px var(--glow-color);
-    z-index: 9000;
-    display: none;
-}
-
-#start-menu.open {
-    display: block;
-}
-
-.start-menu-header {
-    background: linear-gradient(90deg, var(--crimson) 0%, var(--purple) 100%);
-    padding: 10px;
-    color: #fff;
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-    border-bottom: 2px solid var(--amber);
-}
-
-.start-menu-item {
+/* FOOTER */
+.footer {
+    text-align: center;
+    margin-top: 4rem;
     display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 12px;
-    color: #fff;
+    flex-direction: column;
+    gap: 0.5rem;
     font-size: 0.85rem;
-    cursor: pointer;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    transition: background 0.15s;
 }
 
-.start-menu-item:hover {
-    background: var(--border-color);
-    color: #000;
-    font-weight: bold;
-}
+/* RESPONSIVE LAYOUT BREAKPOINTS */
+@media (max-width: 768px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+    }
 
-/* Animated Circuit Diagram Nodes */
-.circuit-node {
-    transition: fill 0.2s ease;
-    cursor: pointer;
-}
-.circuit-node:hover {
-    fill: var(--crimson) !important;
-}
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 
-/* Soviet Star SVG Watermark */
-.soviet-star {
-    fill: rgba(255, 0, 85, 0.12);
-    stroke: var(--crimson);
-    stroke-width: 1;
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
 }
-    right: 0;
-    bottom: 0;
-    width: 16px;
-    height: 16px;
-    cursor: se-resize;
-    background: linear-gradient(135deg, transparent 50%, var(--neon-cyan) 50%);
-}
-
-/* Desktop Icon */
-.desktop-icon {
-    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-.desktop-icon:hover {
-    transform: translateY(-4px) scale(1.05);
-    filter: drop-shadow(0 0 8px var(--neon-cyan));
-}
-
-/* CRT Flicker effect on demand */
-@keyframes crt-flicker {
-    0% { opacity: 0.98; }
-    50% { opacity: 1; }
-    100% { opacity: 0.97; }
-}
-.crt-animated {
-    animation: crt-flicker 0.15s infinite;
-}
-
-/* Low Performance Override */
-.perf-mode .crt-overlay { display: none !important; }
-.perf-mode .text-glow-magenta,
-.perf-mode .text-glow-cyan,
-.perf-mode .text-glow-green { text-shadow: none !important; }
-.perf-mode .soviet-window { backdrop-filter: none !important; }
