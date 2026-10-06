@@ -458,6 +458,11 @@ const windowManager = {
                 existingWin.style.zIndex = state.zIndexCounter;
                 state.activeWindowId = appId;
                 this.updateTaskTabs();
+
+                // Resume oscilloscope frame loop if unminimized
+                if (appId === 'audio' && !synthEngine.animFrame) {
+                    synthEngine.startCanvasLoop();
+                }
             }
             return;
         }
@@ -488,7 +493,7 @@ const windowManager = {
 
         if (appId === 'audio') {
             synthEngine.stop();
-            if (synthEngine.animFrame) cancelAnimationFrame(synthEngine.animFrame);
+            synthEngine.stopCanvasLoop();
         }
 
         this.openApps.delete(appId);
@@ -498,6 +503,11 @@ const windowManager = {
     minimizeApp(appId) {
         const winEl = document.querySelector(`sov-window[app-id="${appId}"]`);
         if (winEl) winEl.classList.add('minimized');
+
+        if (appId === 'audio') {
+            synthEngine.stopCanvasLoop();
+        }
+
         this.updateTaskTabs();
     },
 
@@ -542,9 +552,31 @@ const windowManager = {
             const output = document.getElementById('term-output');
             if (!input || !output) return;
 
+            let commandHistory = [];
+            let historyIndex = -1;
+
             input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
+                if (e.key === 'ArrowUp') {
+                    if (commandHistory.length > 0 && historyIndex < commandHistory.length - 1) {
+                        historyIndex++;
+                        input.value = commandHistory[commandHistory.length - 1 - historyIndex];
+                    }
+                    e.preventDefault();
+                } else if (e.key === 'ArrowDown') {
+                    if (historyIndex > 0) {
+                        historyIndex--;
+                        input.value = commandHistory[commandHistory.length - 1 - historyIndex];
+                    } else if (historyIndex === 0) {
+                        historyIndex = -1;
+                        input.value = '';
+                    }
+                    e.preventDefault();
+                } else if (e.key === 'Enter') {
                     const cmd = input.value.trim().toLowerCase();
+                    if (cmd) {
+                        commandHistory.push(cmd);
+                        historyIndex = -1;
+                    }
                     input.value = '';
 
                     output.innerHTML += `<div><span class="text-soviet-crimson">comrade@sov-os:~$</span> ${cmd}</div>`;
@@ -662,8 +694,8 @@ const synthEngine = {
 
     stop() {
         if (!this.isPlaying) return;
-        if (this.osc1) this.osc1.stop();
-        if (this.osc2) this.osc2.stop();
+        if (this.osc1) { this.osc1.stop(); this.osc1 = null; }
+        if (this.osc2) { this.osc2.stop(); this.osc2 = null; }
         this.isPlaying = false;
 
         const btn = document.getElementById('synth-play-btn');
@@ -689,43 +721,58 @@ const synthEngine = {
 
     initCanvas() {
         setTimeout(() => {
-            const canvas = document.getElementById('synth-canvas');
-            if (!canvas) return;
-            const ctx2d = canvas.getContext('2d');
-
-            const drawOscilloscope = () => {
-                this.animFrame = requestAnimationFrame(drawOscilloscope);
-                canvas.width = canvas.clientWidth;
-                canvas.height = canvas.clientHeight;
-
-                ctx2d.fillStyle = 'rgba(0, 0, 0, 0.3)';
-                ctx2d.fillRect(0, 0, canvas.width, canvas.height);
-
-                ctx2d.lineWidth = 2;
-                ctx2d.strokeStyle = '#00f0ff';
-                ctx2d.shadowBlur = 8;
-                ctx2d.shadowColor = '#00f0ff';
-
-                ctx2d.beginPath();
-                const sliceWidth = canvas.width / 100;
-                let x = 0;
-
-                for (let i = 0; i < 100; i++) {
-                    const time = Date.now() * 0.005;
-                    const amplitude = this.isPlaying ? 25 : 2;
-                    const y = (canvas.height / 2) + Math.sin(i * 0.15 + time) * amplitude * Math.cos(i * 0.05);
-
-                    if (i === 0) ctx2d.moveTo(x, y);
-                    else ctx2d.lineTo(x, y);
-
-                    x += sliceWidth;
-                }
-
-                ctx2d.stroke();
-            };
-
-            drawOscilloscope();
+            this.startCanvasLoop();
         }, 100);
+    },
+
+    startCanvasLoop() {
+        const canvas = document.getElementById('synth-canvas');
+        if (!canvas) return;
+        const ctx2d = canvas.getContext('2d');
+
+        // Fixed resize logic outside RAF loop to prevent layout thrashing
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+
+        if (this.animFrame) cancelAnimationFrame(this.animFrame);
+
+        const drawOscilloscope = () => {
+            this.animFrame = requestAnimationFrame(drawOscilloscope);
+
+            ctx2d.fillStyle = 'rgba(0, 0, 0, 0.3)';
+            ctx2d.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx2d.lineWidth = 2;
+            ctx2d.strokeStyle = '#00f0ff';
+            ctx2d.shadowBlur = 4;
+            ctx2d.shadowColor = '#00f0ff';
+
+            ctx2d.beginPath();
+            const sliceWidth = canvas.width / 100;
+            let x = 0;
+
+            for (let i = 0; i < 100; i++) {
+                const time = Date.now() * 0.005;
+                const amplitude = this.isPlaying ? 25 : 2;
+                const y = (canvas.height / 2) + Math.sin(i * 0.15 + time) * amplitude * Math.cos(i * 0.05);
+
+                if (i === 0) ctx2d.moveTo(x, y);
+                else ctx2d.lineTo(x, y);
+
+                x += sliceWidth;
+            }
+
+            ctx2d.stroke();
+        };
+
+        drawOscilloscope();
+    },
+
+    stopCanvasLoop() {
+        if (this.animFrame) {
+            cancelAnimationFrame(this.animFrame);
+            this.animFrame = null;
+        }
     }
 };
 
@@ -735,6 +782,8 @@ const bgCanvas = {
     ctx: null,
     matrixMode: false,
     drops: [],
+    animFrame: null,
+    isPaused: false,
 
     init() {
         this.canvas = document.getElementById('bg-canvas');
@@ -747,7 +796,7 @@ const bgCanvas = {
             this.drops[i] = 1;
         }
 
-        this.animate();
+        this.startLoop();
     },
 
     resize() {
@@ -760,8 +809,20 @@ const bgCanvas = {
         setTimeout(() => this.matrixMode = false, 12000);
     },
 
+    startLoop() {
+        if (this.isPaused) return;
+        this.animFrame = requestAnimationFrame(() => this.animate());
+    },
+
+    stopLoop() {
+        if (this.animFrame) {
+            cancelAnimationFrame(this.animFrame);
+            this.animFrame = null;
+        }
+    },
+
     animate() {
-        requestAnimationFrame(() => this.animate());
+        if (this.isPaused) return;
 
         const w = this.canvas.width;
         const h = this.canvas.height;
@@ -817,8 +878,25 @@ const bgCanvas = {
             this.ctx.arc(w / 2, horizon, 70, Math.PI, 0, false);
             this.ctx.fill();
         }
+
+        this.startLoop();
     }
 };
+
+// --- Page Visibility Listener (Pause Canvas Loops when Tab Inactive) ---
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+        bgCanvas.isPaused = true;
+        bgCanvas.stopLoop();
+        synthEngine.stopCanvasLoop();
+    } else {
+        bgCanvas.isPaused = false;
+        bgCanvas.startLoop();
+        if (windowManager.openApps.has('audio')) {
+            synthEngine.startCanvasLoop();
+        }
+    }
+});
 
 // --- System Telemetry & Clock Controller ---
 function initSystemTray() {

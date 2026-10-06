@@ -5,9 +5,9 @@
     --green: #00ff66;
     --purple: #9d00ff;
     --bg-dark: #080711;
-    --panel-bg: rgba(18, 15, 36, 0.92);
+    --panel-bg: rgba(18, 15, 36, 0.98); /* Increased opacity to replace costly blur */
     --border-color: #00f0ff;
-    --glow-color: rgba(0, 240, 255, 0.4);
+    --glow-color: rgba(0, 240, 255, 0.3);
     --crt-scanline-opacity: 0.25;
     --crt-flicker-speed: 0.15s;
 }
@@ -20,7 +20,7 @@ body.theme-amber {
     --green: #ffb000;
     --purple: #d45500;
     --border-color: #ffb000;
-    --glow-color: rgba(255, 176, 0, 0.4);
+    --glow-color: rgba(255, 176, 0, 0.3);
 }
 
 body.theme-crimson {
@@ -30,7 +30,7 @@ body.theme-crimson {
     --green: #ff3366;
     --purple: #b300ff;
     --border-color: #ff0055;
-    --glow-color: rgba(255, 0, 85, 0.4);
+    --glow-color: rgba(255, 0, 85, 0.3);
 }
 
 body.theme-cybergreen {
@@ -40,7 +40,7 @@ body.theme-cybergreen {
     --green: #00ff66;
     --purple: #00b3ff;
     --border-color: #00ff66;
-    --glow-color: rgba(0, 255, 102, 0.4);
+    --glow-color: rgba(0, 255, 102, 0.3);
 }
 
 * {
@@ -71,7 +71,7 @@ body {
     height: 100vh;
     background: radial-gradient(circle at center, #130d29 0%, #05030a 85%, #000000 100%);
     overflow: hidden;
-    box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.9);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
 }
 
 .crt-curvature {
@@ -79,7 +79,7 @@ body {
     inset: 0;
     pointer-events: none;
     z-index: 999;
-    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(0, 240, 255, 0.15);
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8), inset 0 0 8px rgba(0, 240, 255, 0.15);
     border: 2px solid rgba(0, 240, 255, 0.2);
     border-radius: 12px;
 }
@@ -139,31 +139,31 @@ body {
     z-index: 0;
 }
 
-/* Text Phosphor Glow */
+/* Toned-Down Phosphor Glows for Firefox Performance */
 .glow-text {
-    text-shadow: 0 0 6px var(--glow-color), 0 0 12px var(--glow-color);
+    text-shadow: 0 0 4px var(--glow-color);
 }
 
 .glow-crimson {
-    text-shadow: 0 0 6px rgba(255, 0, 85, 0.6), 0 0 12px rgba(255, 0, 85, 0.4);
+    text-shadow: 0 0 4px rgba(255, 0, 85, 0.4);
 }
 
 .glow-amber {
-    text-shadow: 0 0 6px rgba(255, 176, 0, 0.6), 0 0 12px rgba(255, 176, 0, 0.4);
+    text-shadow: 0 0 4px rgba(255, 176, 0, 0.4);
 }
 
-/* Retro Bezel Borders */
+/* Optimized Bezel Borders */
 .sov-border {
     border: 2px solid var(--border-color);
-    box-shadow: 0 0 10px var(--glow-color), inset 0 0 10px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 6px var(--glow-color);
 }
 
 .sov-btn {
     background: linear-gradient(180deg, rgba(42, 34, 74, 0.9) 0%, rgba(18, 15, 36, 0.95) 100%);
     border: 1px solid var(--border-color);
     color: var(--cyan);
-    text-shadow: 0 0 4px var(--glow-color);
-    transition: all 0.15s ease;
+    text-shadow: 0 0 3px var(--glow-color);
+    transition: background 0.15s ease, color 0.15s ease;
     position: relative;
     overflow: hidden;
 }
@@ -171,7 +171,7 @@ body {
 .sov-btn:hover {
     background: var(--border-color);
     color: #000;
-    box-shadow: 0 0 12px var(--border-color);
+    box-shadow: 0 0 8px var(--border-color);
     text-shadow: none;
 }
 
@@ -190,28 +190,28 @@ body {
 }
 ::-webkit-scrollbar-thumb {
     background: var(--border-color);
-    box-shadow: 0 0 5px var(--glow-color);
 }
 ::-webkit-scrollbar-thumb:hover {
     background: var(--crimson);
 }
 
-/* Custom Web Component Window Styles */
+/* Optimized Window Component Styles */
 sov-window {
     position: absolute;
     display: flex;
     flex-direction: column;
     background: var(--panel-bg);
     border: 2px solid var(--border-color);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 15px var(--glow-color);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.8), 0 0 8px var(--glow-color);
     border-radius: 4px;
     min-width: 320px;
     min-height: 200px;
     max-width: 95vw;
     max-height: calc(100vh - 50px);
     z-index: 10;
-    backdrop-filter: blur(4px);
+    backdrop-filter: none; /* Removed heavy backdrop-filter blur */
     pointer-events: auto;
+    will-change: left, top; /* Hardware acceleration hint for window dragging */
 }
 
 sov-window.maximized {
@@ -245,7 +245,7 @@ sov-window.minimized {
     font-weight: 700;
     letter-spacing: 1px;
     color: #fff;
-    text-shadow: 0 0 5px var(--cyan);
+    text-shadow: 0 0 4px var(--cyan);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -294,7 +294,7 @@ sov-desktop-icon {
     padding: 6px;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: all 0.2s ease;
+    transition: background 0.15s ease, border 0.15s ease;
     margin: 10px;
     text-align: center;
 }
@@ -303,7 +303,6 @@ sov-desktop-icon:hover,
 sov-desktop-icon:focus {
     background: rgba(0, 240, 255, 0.15);
     border: 1px dashed var(--cyan);
-    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
     outline: none;
 }
 
@@ -311,14 +310,14 @@ sov-desktop-icon .icon-svg {
     width: 44px;
     height: 44px;
     margin-bottom: 6px;
-    filter: drop-shadow(0 0 4px var(--cyan));
+    filter: drop-shadow(0 0 3px var(--cyan));
 }
 
 sov-desktop-icon .icon-label {
     font-size: 0.75rem;
     font-family: 'Share Tech Mono', monospace;
     color: #fff;
-    text-shadow: 0 0 4px var(--cyan);
+    text-shadow: 0 0 3px var(--cyan);
     line-height: 1.1;
     word-break: break-word;
 }
@@ -331,7 +330,7 @@ sov-desktop-icon .icon-label {
     width: 280px;
     background: var(--panel-bg);
     border: 2px solid var(--border-color);
-    box-shadow: 0 0 20px var(--glow-color);
+    box-shadow: 0 0 12px var(--glow-color);
     z-index: 9000;
     display: none;
 }
@@ -370,12 +369,11 @@ sov-desktop-icon .icon-label {
 
 /* Animated Circuit Diagram Nodes */
 .circuit-node {
-    transition: all 0.3s ease;
+    transition: fill 0.2s ease;
     cursor: pointer;
 }
 .circuit-node:hover {
     fill: var(--crimson) !important;
-    filter: drop-shadow(0 0 8px var(--crimson));
 }
 
 /* Soviet Star SVG Watermark */
