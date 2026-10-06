@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="default">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,40 +14,50 @@
 </head>
 <body>
 
-<!-- TOP TICKER BAR -->
+<!-- TOP MARQUEE TICKER -->
 <div class="ticker-wrap">
     <div class="ticker">
-        <span>AVAILABLE FOR FREELANCE WORK</span> &bull;
-        <span>BUILDING RAW DIGITAL EXPERIENCES</span> &bull;
-        <span>FULL-STACK DEVELOPMENT & UX ARCHITECTURE</span> &bull;
-        <span>AVAILABLE FOR FREELANCE WORK</span> &bull;
-        <span>BUILDING RAW DIGITAL EXPERIENCES</span> &bull;
+        <span>AVAILABLE FOR FREELANCE</span> &bull;
+        <span>RAW BRUTALIST INTERFACES</span> &bull;
+        <span>FULL-STACK ARCHITECTURE</span> &bull;
+        <span>AVAILABLE FOR FREELANCE</span> &bull;
+        <span>RAW BRUTALIST INTERFACES</span> &bull;
+        <span>FULL-STACK ARCHITECTURE</span> &bull;
     </div>
 </div>
 
 <!-- NAVIGATION -->
 <header class="navbar">
     <a href="#" class="logo">ALEX_DEV // v2.0</a>
+
     <nav class="nav-links">
         <a href="#work">PROJECTS</a>
         <a href="#about">MANIFESTO</a>
         <a href="#skills">STACK</a>
-        <a href="#contact" class="btn-nav">GET IN TOUCH</a>
+        <a href="#contact" class="btn btn-small">GET IN TOUCH</a>
     </nav>
+
+    <!-- Theme Switcher Controls -->
+    <div class="theme-switcher">
+        <span class="theme-label">THEME:</span>
+        <button class="theme-btn active" data-set-theme="default">DEFAULT</button>
+        <button class="theme-btn" data-set-theme="dark">DARK</button>
+        <button class="theme-btn" data-set-theme="neon">NEON</button>
+    </div>
 </header>
 
 <main>
     <!-- HERO SECTION -->
     <section class="hero-section">
         <div class="hero-content brutal-card bg-yellow">
-            <span class="tag">[ STATUS: ACTIVE ]</span>
+            <span class="tag">[ STATUS: ONLINE & AVAILABLE ]</span>
             <h1 class="hero-title">CREATIVE DEVELOPER & DIGITAL ARCHITECT.</h1>
             <p class="hero-subtitle">
-                I build high-performance web applications, raw visual interfaces, and custom digital systems without bloated code.
+                Building high-performance web applications, raw visual interfaces, and custom digital systems without bloated code.
             </p>
             <div class="hero-actions">
                 <a href="#work" class="btn btn-primary">VIEW PROJECTS ➔</a>
-                <a href="#contact" class="btn btn-secondary">SEND EMAIL</a>
+                <a href="#contact" class="btn btn-secondary">SEND MESSAGE</a>
             </div>
         </div>
 
@@ -58,7 +68,7 @@
             </div>
             <div class="brutal-card bg-magenta stat-card">
                 <span class="stat-number">42</span>
-                <span class="stat-label">Shipped Projects</span>
+                <span class="stat-label">Projects Shipped</span>
             </div>
             <div class="brutal-card bg-green stat-card">
                 <span class="stat-number">100%</span>
@@ -67,42 +77,59 @@
         </div>
     </section>
 
-    <!-- SELECTED WORKS -->
+    <!-- PROJECT GALLERY -->
     <section id="work" class="section">
-        <h2 class="section-title"><span class="highlight">[01]</span> SELECTED_WORKS</h2>
+        <div class="section-header">
+            <h2 class="section-title"><span class="highlight">[01]</span> SELECTED_WORKS</h2>
+
+            <!-- Filter Controls -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">ALL</button>
+                <button class="filter-btn" data-filter="web">WEB APPS</button>
+                <button class="filter-btn" data-filter="ui">UI/UX</button>
+                <button class="filter-btn" data-filter="systems">SYSTEMS</button>
+            </div>
+        </div>
 
         <div class="project-grid">
             <!-- Project 1 -->
-            <article class="project-card brutal-card">
+            <article class="project-card brutal-card" data-category="web"
+                     data-title="HYPER_GRID CORE"
+                     data-desc="Real-time web analytics engine built with WebGL and high-frequency WebSockets for zero-latency monitoring."
+                     data-tags="REACT, TYPESCRIPT, TAILWIND, NODE.JS"
+                     data-link="https://github.com">
                 <div class="card-header bg-cyan">
-                    <span class="project-num">PROJECT_01</span>
+                    <span class="project-num">PROJ_01</span>
                     <span class="project-tag">WEB APP</span>
                 </div>
                 <div class="card-body">
                     <h3>HYPER_GRID CORE</h3>
-                    <p>Real-time analytics engine built with React, WebGL, and high-frequency WebSockets.</p>
+                    <p>Real-time analytics engine built with WebGL and high-frequency WebSockets.</p>
                     <ul class="tech-stack">
                         <li>REACT</li>
                         <li>TYPESCRIPT</li>
-                        <li>TAILWIND</li>
                         <li>NODE.JS</li>
                     </ul>
                 </div>
                 <div class="card-footer">
-                    <a href="#" class="btn btn-small">LIVE DEMO ↗</a>
-                    <a href="#" class="btn btn-small btn-secondary">GITHUB</a>
+                    <button class="btn btn-small modal-trigger">DETAILS ↗</button>
+                    <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-small btn-secondary">GITHUB</a>
                 </div>
             </article>
 
             <!-- Project 2 -->
-            <article class="project-card brutal-card">
+            <article class="project-card brutal-card" data-category="systems"
+                     data-title="NEO_SYNTH V1"
+                     data-desc="In-browser WebAudio synthesizer featuring customized brutalist sliders, patch presets export, and MIDI controller support."
+                     data-tags="VANILLA JS, WEBAUDIO API, CSS GRID"
+                     data-link="https://github.com">
                 <div class="card-header bg-magenta">
-                    <span class="project-num">PROJECT_02</span>
-                    <span class="project-tag">AUDIO SYNTH</span>
+                    <span class="project-num">PROJ_02</span>
+                    <span class="project-tag">SYSTEMS</span>
                 </div>
                 <div class="card-body">
                     <h3>NEO_SYNTH V1</h3>
-                    <p>In-browser WebAudio synthesizer with customized brutalist sliders and presets exporter.</p>
+                    <p>In-browser WebAudio synthesizer with brutalist sliders and presets exporter.</p>
                     <ul class="tech-stack">
                         <li>VANILLA JS</li>
                         <li>WEBAUDIO API</li>
@@ -110,20 +137,24 @@
                     </ul>
                 </div>
                 <div class="card-footer">
-                    <a href="#" class="btn btn-small">LIVE DEMO ↗</a>
-                    <a href="#" class="btn btn-small btn-secondary">GITHUB</a>
+                    <button class="btn btn-small modal-trigger">DETAILS ↗</button>
+                    <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-small btn-secondary">GITHUB</a>
                 </div>
             </article>
 
             <!-- Project 3 -->
-            <article class="project-card brutal-card">
+            <article class="project-card brutal-card" data-category="ui"
+                     data-title="BRUTAL_STORE"
+                     data-desc="High-converting headless e-commerce store template featuring extreme layout contrasts and lightning-fast edge checkout."
+                     data-tags="NEXT.JS, STRIPE, PRISMA, TAILWIND"
+                     data-link="https://github.com">
                 <div class="card-header bg-yellow">
-                    <span class="project-num">PROJECT_03</span>
-                    <span class="project-tag">E-COMMERCE</span>
+                    <span class="project-num">PROJ_03</span>
+                    <span class="project-tag">UI/UX</span>
                 </div>
                 <div class="card-body">
                     <h3>BRUTAL_STORE</h3>
-                    <p>High-converting headless e-commerce template featuring extreme layout contrasts.</p>
+                    <p>High-converting headless e-commerce template with extreme layout contrasts.</p>
                     <ul class="tech-stack">
                         <li>NEXT.JS</li>
                         <li>STRIPE</li>
@@ -131,8 +162,8 @@
                     </ul>
                 </div>
                 <div class="card-footer">
-                    <a href="#" class="btn btn-small">LIVE DEMO ↗</a>
-                    <a href="#" class="btn btn-small btn-secondary">GITHUB</a>
+                    <button class="btn btn-small modal-trigger">DETAILS ↗</button>
+                    <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-small btn-secondary">GITHUB</a>
                 </div>
             </article>
         </div>
@@ -151,13 +182,13 @@
         </div>
     </section>
 
-    <!-- TECH STACK & SKILLS -->
+    <!-- TECHNICAL STACK -->
     <section id="skills" class="section">
         <h2 class="section-title"><span class="highlight">[03]</span> TECHNICAL_STACK</h2>
         <div class="skills-grid">
             <div class="brutal-card bg-green skill-box">
                 <h4>FRONTEND</h4>
-                <p>HTML5, CSS3, JavaScript ES6+, React, Next.js, Vue, Tailwind CSS, WebGL</p>
+                <p>HTML5, CSS3, JavaScript ES6+, React, Next.js, Vue, WebGL, Tailwind</p>
             </div>
             <div class="brutal-card bg-yellow skill-box">
                 <h4>BACKEND</h4>
@@ -170,11 +201,11 @@
         </div>
     </section>
 
-    <!-- CONTACT SECTION -->
+    <!-- CONTACT FORM -->
     <section id="contact" class="section">
         <h2 class="section-title"><span class="highlight">[04]</span> INITIATE_CONTACT</h2>
         <div class="brutal-card bg-yellow contact-container">
-            <form class="contact-form" action="#" method="POST" onsubmit="event.preventDefault(); alert('Message sent!');">
+            <form id="contact-form" class="contact-form">
                 <div class="form-group">
                     <label for="name">NAME / SENDER:</label>
                     <input type="text" id="name" placeholder="John Doe" required />
@@ -185,19 +216,45 @@
                 </div>
                 <div class="form-group">
                     <label for="message">PROJECT BRIEF:</label>
-                    <textarea id="message" rows="5" placeholder="Describe scope, timeline, and budget..." required></textarea>
+                    <textarea id="message" rows="4" placeholder="Describe scope, timeline, and budget..." required></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">TRANSMIT MESSAGE ➔</button>
             </form>
+            <div id="form-feedback" class="form-feedback hidden">
+                ✓ TRANSMISSION RECEIVED. I WILL RESPOND WITHIN 24 HOURS.
+            </div>
         </div>
     </section>
 </main>
 
+<!-- MODAL WINDOW -->
+<div id="project-modal" class="modal-overlay hidden">
+    <div class="modal-box brutal-card bg-white">
+        <div class="modal-header bg-yellow">
+            <h3 id="modal-title">PROJECT_TITLE</h3>
+            <button id="modal-close" class="btn btn-small bg-magenta">✕ CLOSE</button>
+        </div>
+        <div class="modal-body">
+            <p id="modal-desc" class="mono-text">Project description will go here.</p>
+            <div class="modal-stack-wrap">
+                <strong>TECH STACK:</strong>
+                <p id="modal-stack" class="mono-text"></p>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn btn-primary">VISIT REPOSITORY ➔</a>
+        </div>
+    </div>
+</div>
+
 <!-- FOOTER -->
-<footer class="footer brutal-card">
-    <p>&copy; 2026 ALEX_DEV // ALL RIGHTS RESERVED.</p>
-    <p class="mono-text">DESIGN SYSTEM: NEO-BRUTALISM // 0px BORDER-RADIUS</p>
+<footer class="footer brutal-card bg-white">
+    <div class="footer-content">
+        <p>&copy; 2026 ALEX_DEV // ALL RIGHTS RESERVED.</p>
+        <p class="mono-text">LOCAL CLOCK: <span id="live-clock">00:00:00</span></p>
+    </div>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>
